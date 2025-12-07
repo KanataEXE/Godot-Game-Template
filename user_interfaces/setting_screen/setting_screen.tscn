@@ -1,0 +1,95 @@
+[gd_scene load_steps=6 format=3 uid="uid://dxlxn1r5qg07v"]
+
+[ext_resource type="Theme" uid="uid://c0urp6u5q2hmd" path="res://common/default_theme.tres" id="1_k5gbj"]
+[ext_resource type="Script" uid="uid://dtccgfpvhqu84" path="res://user_interfaces/setting_screen/setting_screen.gd" id="1_nrsny"]
+[ext_resource type="PackedScene" uid="uid://bmyc3npdlaq16" path="res://user_interfaces/setting_screen/display/display_screen.tscn" id="1_wxjco"]
+[ext_resource type="PackedScene" uid="uid://gh2p46xta0rf" path="res://user_interfaces/setting_screen/audio/audio_screen.tscn" id="2_nrsny"]
+[ext_resource type="PackedScene" uid="uid://h5b0qx1xvbi2" path="res://user_interfaces/setting_screen/controller/controller_screen.tscn" id="3_k5gbj"]
+
+[node name="SettingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_k5gbj")
+script = ExtResource("1_nrsny")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(400, 480)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -240.0
+offset_right = 200.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="DisplayButton" type="Button" parent="PanelContainer/VBoxContainer/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Display"
+
+[node name="AudioButton" type="Button" parent="PanelContainer/VBoxContainer/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Audio"
+
+[node name="ControllerButton" type="Button" parent="PanelContainer/VBoxContainer/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Controller"
+
+[node name="BackButton" type="Button" parent="PanelContainer/VBoxContainer/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[node name="DisplayScreen" parent="." instance=ExtResource("1_wxjco")]
+visible = false
+layout_mode = 1
+
+[node name="AudioScreen" parent="." instance=ExtResource("2_nrsny")]
+visible = false
+layout_mode = 1
+
+[node name="ControllerScreen" parent="." instance=ExtResource("3_k5gbj")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Buttons/DisplayButton" to="." method="_on_display_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Buttons/AudioButton" to="." method="_on_audio_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Buttons/ControllerButton" to="." method="_on_controller_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Buttons/BackButton" to="." method="_on_back_pressed"]
+[connection signal="backed" from="DisplayScreen" to="." method="_on_display_screen_backed"]
+[connection signal="backed" from="AudioScreen" to="." method="_on_audio_screen_backed"]
+[connection signal="backed" from="ControllerScreen" to="." method="_on_controller_screen_backed"]

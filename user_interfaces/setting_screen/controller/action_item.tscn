@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmmohngpd64jb"]
+
+[ext_resource type="Theme" uid="uid://c0urp6u5q2hmd" path="res://common/default_theme.tres" id="1_rqvok"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kc6ih"]
+font_size = 24
+
+[node name="ActionItem" type="PanelContainer"]
+custom_minimum_size = Vector2(360, 32)
+theme = ExtResource("1_rqvok")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "Action Name"
+label_settings = SubResource("LabelSettings_kc6ih")
+
+[node name="Control" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Action Input"

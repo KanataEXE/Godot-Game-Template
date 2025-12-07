@@ -1,0 +1,108 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmyc3npdlaq16"]
+
+[ext_resource type="Theme" uid="uid://c0urp6u5q2hmd" path="res://common/default_theme.tres" id="1_8fkba"]
+[ext_resource type="Script" uid="uid://dh3kcvcwdauai" path="res://user_interfaces/setting_screen/display/display_screen.gd" id="1_nuuef"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8fkba"]
+font_size = 32
+
+[node name="DisplayScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_8fkba")
+script = ExtResource("1_nuuef")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(480, 480)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -20.0
+offset_right = 28.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Display"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Resolution" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Resolution"]
+layout_mode = 2
+text = "Resolution"
+label_settings = SubResource("LabelSettings_8fkba")
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Resolution"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResolutionOptionButton" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Resolution"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Fullscreen" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Fullscreen"]
+layout_mode = 2
+text = "Fullscreen"
+label_settings = SubResource("LabelSettings_8fkba")
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Fullscreen"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FullscreenCheckBox" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Fullscreen"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Borderless" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Borderless"]
+layout_mode = 2
+text = "Borderless"
+label_settings = SubResource("LabelSettings_8fkba")
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Borderless"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BorderlessCheckBox" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Borderless"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[connection signal="item_selected" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Resolution/ResolutionOptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Fullscreen/FullscreenCheckBox" to="." method="_on_fullscreen_check_box_toggled"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Borderless/BorderlessCheckBox" to="." method="_on_borderless_check_box_toggled"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
